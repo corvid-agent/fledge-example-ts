@@ -1,0 +1,27 @@
+# fledge.toml — project task definitions
+# Docs: https://github.com/CorvidLabs/fledge#task-runner
+# Detected project type: node
+
+[tasks]
+# Simple tasks — just a command string
+build = "bun run build"
+test = "bun test"
+lint = "bun run lint"
+dev = "bun run dev"
+
+# Full task with options
+# [tasks.ci]
+# cmd = "your-test-cmd && your-lint-cmd"
+# description = "Run full CI checks"
+# deps = ["fmt"]
+# env = {}
+# dir = "."
+[lanes.ci]
+description = "Run full CI pipeline"
+steps = ["lint", "test", "build"]
+
+[lanes.check]
+description = "Quick quality check"
+steps = [
+  { parallel = ["lint", "test"] },
+]
